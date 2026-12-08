@@ -65,7 +65,7 @@ namespace Dialogue
 	{
 		for (const auto& line : CharacterCreator::Lines1)
 		{
-			GEngine->TypeOut(line, 30ms, 1s, Color::Cyan, 1);
+			GEngine->TypeOut(line, 30ms, 1s, EColor::Cyan, 1);
 		}
 	}
 
@@ -73,7 +73,7 @@ namespace Dialogue
 	{
 		for (const auto& line : CharacterCreator::Lines2)
 		{
-			GEngine->TypeOut(line, 30ms, 1s, Color::Cyan, 1);
+			GEngine->TypeOut(line, 30ms, 1s, EColor::Cyan, 1);
 		}
 	}
 
@@ -81,14 +81,14 @@ namespace Dialogue
 	{
 		for (const auto& line : CharacterCreator::SoliderLines)
 		{
-			GEngine->TypeOut(line, 30ms, 1s, Color::Cyan, 1);
+			GEngine->TypeOut(line, 30ms, 1s, EColor::Cyan, 1);
 		}
 	}
 	void CharacterWarlockDialogue1()
 	{
 		for (const auto& line : CharacterCreator::WarlockLines)
 		{
-			GEngine->TypeOut(line, 30ms, 1s, Color::Cyan, 1);
+			GEngine->TypeOut(line, 30ms, 1s, EColor::Cyan, 1);
 		}
 	}
 
@@ -97,7 +97,7 @@ namespace Dialogue
 
 		for (const auto& line : IntroLines::Lines)
 		{
-			GEngine->TypeOut(line, 30ms, 1s, Color::White, 1);
+			GEngine->TypeOut(line, 30ms, 1s, EColor::White, 1);
 		}
 
 	}

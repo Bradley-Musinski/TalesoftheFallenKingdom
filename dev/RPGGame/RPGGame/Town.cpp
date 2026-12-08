@@ -50,11 +50,11 @@ void Town::TownArea()
 		{
 			const std::vector<Item>& ItemList = player.character.GetItems();
 
-			GEngine->Print("Gold: " + std::to_string(player.character.GetGold()), Color::Gold, 1);
+			GEngine->Print("Gold: " + std::to_string(player.character.GetGold()), EColor::Gold, 1);
 
 			if (ItemList.empty())
 			{
-				GEngine->Print("Your inventory is empty.", Color::White, 1);
+				GEngine->Print("Your inventory is empty.", EColor::White, 1);
 			}
 			else
 			{
@@ -62,11 +62,11 @@ void Town::TownArea()
 				{
 					std::string LastItemName = ItemList[i].ItemData.ItemName;
 
-					GEngine->Print(ItemList[i].ItemData.ItemName + " | " + std::to_string(ItemList[i].ItemData.NumStack), Color::White);
+					GEngine->Print(ItemList[i].ItemData.ItemName + " | " + std::to_string(ItemList[i].ItemData.NumStack), EColor::White);
 
 					if (ItemList[i].ItemData.ItemName == LastItemName && ItemList[i].ItemData.bIsStackable)
 					{
-						GEngine->Print(" | Restores " + std::to_string(ItemList[i].ItemData.Amount) + "hp", Color::White);
+						GEngine->Print(" | Restores " + std::to_string(ItemList[i].ItemData.Amount) + "hp", EColor::White);
 					}
 
 
@@ -108,18 +108,18 @@ void Town::TownArea()
  
 void Town::LongRest(Player& player)
 {
-	GEngine->TypeOut("For the night, you stayed at the local inn. Recovering all your strength!", 15ms, 1000ms, Color::Cyan, 1);
+	GEngine->TypeOut("For the night, you stayed at the local inn. Recovering all your strength!", 15ms, 1000ms, EColor::Cyan, 1);
 	player.charStats.Health = player.charStats.MaxHealth;
 	return;
 }
 
 void Town::PlayerLeaderboard(Player& player)
 {
-	GEngine->Print("<=><=><=><=><=> Player Leaderboard <=><=><=><=><=>", Color::Blue, 2);
-	GEngine->Print("Total Wins: " + std::to_string(player.playerLeaderboard.TotalWins), Color::Green, 1);
-	GEngine->Print("Total Loses: " + std::to_string(player.playerLeaderboard.TotalLoss), Color::Green, 1);
-	GEngine->Print("Total Damage Given: " + std::to_string(player.playerLeaderboard.TotalDamageGiven), Color::Green, 1);
-	GEngine->Print("Total Damage Recieved: " + std::to_string(player.playerLeaderboard.TotalDamageTaken), Color::Red, 1);
+	GEngine->Print("<=><=><=><=><=> Player Leaderboard <=><=><=><=><=>", EColor::Blue, 2);
+	GEngine->Print("Total Wins: " + std::to_string(player.playerLeaderboard.TotalWins), EColor::Green, 1);
+	GEngine->Print("Total Loses: " + std::to_string(player.playerLeaderboard.TotalLoss), EColor::Green, 1);
+	GEngine->Print("Total Damage Given: " + std::to_string(player.playerLeaderboard.TotalDamageGiven), EColor::Green, 1);
+	GEngine->Print("Total Damage Recieved: " + std::to_string(player.playerLeaderboard.TotalDamageTaken), EColor::Red, 1);
 
 
 	GEngine->WaitForKey();
@@ -130,12 +130,12 @@ void Town::PlayerLeaderboard(Player& player)
 void Town::PrintMenu() const
 {
 	GEngine->ClearConsole();
-	GEngine->Print("<=><=><=><=><=> " + currentTownName + " <=><=><=><=><=>", Color::Blue, 2);
-	GEngine->TypeOut("Please select an option", 15ms, 1000ms, Color::Blue, 1);
-	GEngine->TypeOut("1. Shop", 1ms, 100ms, Color::White, 1);
-	GEngine->TypeOut("2. Long Rest", 1ms, 100ms, Color::White, 1);
-	GEngine->TypeOut("3. Your Bag", 1ms, 100ms, Color::White, 1);
-	GEngine->TypeOut("4. Player Leaderboard", 1ms, 100ms, Color::White, 1);
-	GEngine->TypeOut("5. Exit Safe Zone", 1ms, 100ms, Color::White, 1);
-	GEngine->TypeOut("6. Main Menu", 1ms, 500ms, Color::White, 1);
+	GEngine->Print("<=><=><=><=><=> " + currentTownName + " <=><=><=><=><=>", EColor::Blue, 2);
+	GEngine->TypeOut("Please select an option", 15ms, 1000ms, EColor::Blue, 1);
+	GEngine->TypeOut("1. Shop", 1ms, 100ms, EColor::White, 1);
+	GEngine->TypeOut("2. Long Rest", 1ms, 100ms, EColor::White, 1);
+	GEngine->TypeOut("3. Your Bag", 1ms, 100ms, EColor::White, 1);
+	GEngine->TypeOut("4. Player Leaderboard", 1ms, 100ms, EColor::White, 1);
+	GEngine->TypeOut("5. Exit Safe Zone", 1ms, 100ms, EColor::White, 1);
+	GEngine->TypeOut("6. Main Menu", 1ms, 500ms, EColor::White, 1);
 }

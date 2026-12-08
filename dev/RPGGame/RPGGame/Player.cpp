@@ -20,15 +20,15 @@ void Player::PrintStats() const
 	const std::size_t padAmount = title.size() < totalWidth ? (totalWidth - title.size()) / 2 : 0;
 	const std::string titlePad(padAmount, ' ');
 
-	GEngine->Print(border, Color::BMagenta, 1);
-	GEngine->Print(titlePad + title, Color::BMagenta, 1);
-	GEngine->Print(border, Color::BMagenta, 2);
+	GEngine->Print(border, EColor::BMagenta, 1);
+	GEngine->Print(titlePad + title, EColor::BMagenta, 1);
+	GEngine->Print(border, EColor::BMagenta, 2);
 
-	GEngine->Print("    \033[1mHP      : \033[22m" + std::to_string(charStats.Health), Color::Green, 1);
-	GEngine->Print("    \033[1mAC      : \033[22m" + std::to_string(charStats.ArmorClass), Color::Green, 1);
-	GEngine->Print("    \033[1mStamina : \033[22m" + std::to_string(charStats.Stamina), Color::Green, 2);
+	GEngine->Print("    \033[1mHP      : \033[22m" + std::to_string(charStats.Health), EColor::Green, 1);
+	GEngine->Print("    \033[1mAC      : \033[22m" + std::to_string(charStats.ArmorClass), EColor::Green, 1);
+	GEngine->Print("    \033[1mStamina : \033[22m" + std::to_string(charStats.Stamina), EColor::Green, 2);
 
-	GEngine->Print("    \033[1mAbilities: \033[22m", Color::Green, 0);
+	GEngine->Print("    \033[1mAbilities: \033[22m", EColor::Green, 0);
 
 	for (const CharacterAbility& ability : charAbilities.abilities)
 	{
@@ -38,13 +38,13 @@ void Player::PrintStats() const
 			ability.Armor > 0 ? "Armor +" + std::to_string(ability.Armor) :
 			"No effect";
 
-		GEngine->Print(ability.Name + ": " + effect, Color::Green, 0);
-		GEngine->Print("\n\t\t\033[3m" + ability.Desc + "\033[0m", Color::Gray, 1);
-		GEngine->Print("\t      ", Color::Gray, 0);
+		GEngine->Print(ability.Name + ": " + effect, EColor::Green, 0);
+		GEngine->Print("\n\t\t\033[3m" + ability.Desc + "\033[0m", EColor::Gray, 1);
+		GEngine->Print("\t      ", EColor::Gray, 0);
 	}
 
 	GEngine->PrintBlankLines(1);
-	GEngine->Print(border, Color::BMagenta, 2);
+	GEngine->Print(border, EColor::BMagenta, 2);
 }
 
 void Player::StartingInvetory()

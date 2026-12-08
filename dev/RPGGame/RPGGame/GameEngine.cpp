@@ -34,7 +34,7 @@ void GameEngine::ProcessDeferredDestruction()
 			// This frees up the memory then vaporizes the pointer out of existence
 			delete* it;
 			it = ActorRegistry.erase(it);
-			Print("Actor was destroyed", Color::Red, 1);
+			Print("Actor was destroyed", EColor::Red, 1);
 		}
 		else {
 			++it;
@@ -61,21 +61,21 @@ void GameEngine::PrintBlankLines(int numOfBlankLines)
 
 void GameEngine::ErrorMessage(std::string message)
 {
-	TypeOut(message, 1ms, 1s, Color::Red, 1);
+	TypeOut(message, 1ms, 1s, EColor::Red, 1);
 }
 
 void GameEngine::ClearLastLine(int LineAmt)
 {
 	for (int i = 0; i < LineAmt; i++)
 	{
-		Print("\x1b[1A\x1b[2K\r", Color::White, 0);
+		Print("\x1b[1A\x1b[2K\r", EColor::White, 0);
 	}
 
 }
 
 void GameEngine::WaitForKey()
 {
-	Print("Press any key to continue...", Color::Gray);
+	Print("Press any key to continue...", EColor::Gray);
 #ifdef _WIN32
 	if (_getch()) // waits for any key instead
 	{

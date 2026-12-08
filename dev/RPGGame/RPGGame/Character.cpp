@@ -11,13 +11,13 @@ void Character::Attack(Character* attacker, Character* target, int damage)
 	target->charStats.Health = UMath::Clamp(target->charStats.Health - damage, 0, target->charStats.MaxHealth);
 
 	GEngine->TypeOut(attacker->charStats.Name + " attacks " + target->charStats.Name
-		+ " for " + std::to_string(damage) + " damage!", 15ms, 500ms, Color::Gray, 1);
+		+ " for " + std::to_string(damage) + " damage!", 15ms, 500ms, EColor::Gray, 1);
 
-	GEngine->Print(target->charStats.Name + " " + "Health: " + std::to_string(target->charStats.Health), Color::White, 1);
+	GEngine->Print(target->charStats.Name + " " + "Health: " + std::to_string(target->charStats.Health), EColor::White, 1);
 
 	if (!target->IsAlive())
 	{
-		GEngine->TypeOut(target->charStats.Name + " has been defeated!", 15ms, 500ms, Color::Red, 1);
+		GEngine->TypeOut(target->charStats.Name + " has been defeated!", 15ms, 500ms, EColor::Red, 1);
 	}
 }
 
