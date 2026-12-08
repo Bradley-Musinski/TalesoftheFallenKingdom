@@ -9,7 +9,7 @@ namespace Input
 	{
 		while (true)
 		{
-			GEngine->Print(message, Color::White, 0);
+			GEngine->Print(message, EColor::White, 0);
 			std::string userChoice;
 			getline(std::cin, userChoice);
 

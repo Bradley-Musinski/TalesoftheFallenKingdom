@@ -22,7 +22,7 @@ namespace Menus
 
         Screens::DisplayWelcomeMessage();
 
-        GEngine->Print("\t\t\t\t\t\t\033[5mPress ENTER to continue...", Color::Red, 1);
+        GEngine->Print("\t\t\t\t\t\t\033[5mPress ENTER to continue...", EColor::Red, 1);
 
         while (bIsLooping)
         {
@@ -55,7 +55,7 @@ namespace Menus
                     break;
 
                 default:
-                    GEngine->Print("ERROR: Invalid Choice...", Color::Red, 1);
+                    GEngine->Print("ERROR: Invalid Choice...", EColor::Red, 1);
                     GEngine->ClearConsole();
                     break;
                 }

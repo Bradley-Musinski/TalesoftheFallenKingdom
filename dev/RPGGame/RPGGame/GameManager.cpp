@@ -51,18 +51,18 @@ std::string GameManager::LoadGame()
 	}
 
 	// Show every save file
-	GEngine->Print("<=><=><=> LOAD GAME <=><=><=>", Color::Green, 1);
+	GEngine->Print("<=><=><=> LOAD GAME <=><=><=>", EColor::Green, 1);
 
-	GEngine->Print("::  Type the name of the save you wish to load, then press ENTER. ::", Color::Green, 2);
+	GEngine->Print("::  Type the name of the save you wish to load, then press ENTER. ::", EColor::Green, 2);
 
 	for (int i = 0; i < saves.size(); i++)
 	{
-		GEngine->Print("{" + std::to_string(i + 1) + "} " + saves[i], Color::White, 1);
+		GEngine->Print("{" + std::to_string(i + 1) + "} " + saves[i], EColor::White, 1);
 	}
 
 	GEngine->PrintBlankLines(1);
-	GEngine->Print(":: Type '0' then ENTER to go back to the MAIN MENU ::", Color::Green, 1);
-	GEngine->Print(">> ", Color::White, 0);
+	GEngine->Print(":: Type '0' then ENTER to go back to the MAIN MENU ::", EColor::Green, 1);
+	GEngine->Print(">> ",EColor::White, 0);
 	std::string name;
 	std::getline(std::cin >> std::ws, name); // reads the whole name, even with spaces
 
@@ -82,7 +82,7 @@ std::string GameManager::LoadGame()
 		}
 	}
 
-	GEngine->Print("No save found with that name...", Color::White, 1);
+	GEngine->Print("No save found with that name...", EColor::White, 1);
 	return "";
 }
 

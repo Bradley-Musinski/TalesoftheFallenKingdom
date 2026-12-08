@@ -27,7 +27,7 @@ void GameSession::StartSession()
 	else
 	{
 		SaveSystem::LoadPlayer(*player, saveFile);
-		GEngine->Print("Player Data Loaded!", Color::Red, 1);
+		GEngine->Print("Player Data Loaded!", EColor::Red, 1);
 		std::this_thread::sleep_for(2s);
 	}
 

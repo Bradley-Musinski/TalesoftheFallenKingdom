@@ -6,6 +6,8 @@
 #include <memory>
 #include <conio.h> // console input/ouput - meant for reading keys directly from the keyboard
 #include <windows.h>
+#include "EColors.h"
+#include "Console.h"
 
 using namespace std::chrono_literals;
 
@@ -16,23 +18,6 @@ class AActor;
 // then declares the global GEngine pointer (defined in GameEngine.cpp) so any class in the program can access it
 class GameEngine; 
 extern GameEngine* GEngine;
-
-enum class Color
-{
-	Red,
-	Dark_Red,
-	Blue,
-	Green,
-	Yellow,
-	Gold,
-	Brown,
-	Magenta,
-	BMagenta,
-	Cyan,
-	Purple,
-	White,
-	Gray
-};
 
 class GameEngine
 {
@@ -78,8 +63,8 @@ public:
 	void RequesetQuit() { bIsRunning = false; }
 
 	void PrintBlankLines(int numOfBlankLines);
-	template <typename T> void Print(const T& message, Color color = Color::White, int numOfBlankLines = 0);
-	template <typename T> void TypeOut(const T& message, std::chrono::milliseconds delayMs, std::chrono::milliseconds, Color color = Color::White, int BlankLines = 0);
+	template <typename T> static void Print(const T& Message, EColor Color = EColor::White, int NumOfBlankLines = 0);
+	template <typename T> static void TypeOut(const T& Message, std::chrono::milliseconds DelayMs, std::chrono::milliseconds DelayLine, EColor Color = Color::White, int NumOfBlankLines = 0);
 	void ErrorMessage(std::string message);
 	void ClearLastLine(int LineAmt);
 
@@ -96,62 +81,17 @@ private:
 };
 
 template<typename T>
-inline void GameEngine::Print(const T& message, Color color, int numOfBlankLines)
+inline void GameEngine::Print(const T& Message, EColor Color, int NumOfBlankLines)
 {
-	// 1. Sets the console color based on the enum
-	switch (color)
-	{
-	case Color::Red:     
-		std::cout << "\033[31m"; 
-		break;
-	case Color::Dark_Red:
-		std::cout << "\033[36m";
-		break;
-	case Color::Green:   
-		std::cout << "\033[32m"; 
-		break;
-	case Color::Yellow:  
-		std::cout << "\033[33m"; 
-		break;
-	case Color::Gold:
-		std::cout << "\033[1;38;5;220m";
-		break;
-	case Color::Blue:    
-		std::cout << "\033[34m"; 
-		break;
-	case Color::Magenta: 
-		std::cout << "\033[35m"; 
-		break;
-	case Color::BMagenta:
-		std::cout << "\033[95m";
-		break;
-	case Color::Cyan:    
-		std::cout << "\033[36m"; 
-		break;
-	case Color::White:
-		std::cout << "\033[0m";
-		break;
-	case Color::Gray:
-		std::cout << "\033[90m";
-		break;
-	default:             
-		std::cout << "\033[0m";  
-		break; // Default white/reset
-	}
-
-	std::cout << message; // Prints the actual message that was inputed
-
-	std::cout << "\033[0m"; // Resets the color back to the normal (white) so future prints won't have the same color
-
-	PrintBlankLines(numOfBlankLines); // Prints the requested blank lines
+	Console::Print(Message, Color, NumOfBlankLines);
 }
 
 template<typename T>
-inline void GameEngine::TypeOut(const T& message, std::chrono::milliseconds delayMs, std::chrono::milliseconds delayLine, Color color, int BlankLines)
+inline void GameEngine::TypeOut(const T& Message, std::chrono::milliseconds DelayMs, std::chrono::milliseconds DelayLine, EColor Color, int NumOfBlankLines)
 {
 	bool skip = false;
 
-	for (char c : message)
+	for (char c : Message)
 	{
 
 		// If user hits enter it will print the rest of the message instantly
@@ -165,18 +105,18 @@ inline void GameEngine::TypeOut(const T& message, std::chrono::milliseconds dela
 
 		if (skip)
 		{
-			Print(c, color, 0);
+			Print(c, Color, 0);
 			continue;
 		}
 
-		Print(c, color, 0);
+		Print(c, Color, 0);
 		std::cout << std::flush;
-		std::this_thread::sleep_for((delayMs));
+		std::this_thread::sleep_for((DelayMs));
 
 
 	}
 
 
-	std::this_thread::sleep_for((delayLine));
-	PrintBlankLines(BlankLines);
+	std::this_thread::sleep_for((DelayLine));
+	Console::PrintBlankLines(NumOfBlankLines);
 }

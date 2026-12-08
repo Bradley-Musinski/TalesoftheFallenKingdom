@@ -29,20 +29,20 @@ namespace CharacterCreator
 		const std::string border = "  ##" + std::string(charClass.Desc.size() + 4, '=') + "##";
 		const std::string titlePad((charClass.Desc.size() + 8 - charClass.Name.size()) / 2, ' ');
 
-		GEngine->Print(border, Color::BMagenta, 1);
-		GEngine->Print(titlePad + charClass.Name, Color::BMagenta, 1);
-		GEngine->Print(border, Color::BMagenta, 2);
+		GEngine->Print(border, EColor::BMagenta, 1);
+		GEngine->Print(titlePad + charClass.Name, EColor::BMagenta, 1);
+		GEngine->Print(border, EColor::BMagenta, 2);
 
-		GEngine->Print("    \033[1mDesc: \033[0m" + charClass.Desc, Color::Gray, 2);
+		GEngine->Print("    \033[1mDesc: \033[0m" + charClass.Desc, EColor::Gray, 2);
 
 		GEngine->Print("    \033[1mHP      : \033[22m" + 
-			std::to_string(charClass.Health), Color::Green, 1);
+			std::to_string(charClass.Health), EColor::Green, 1);
 		GEngine->Print("    \033[1mAC      : \033[22m" + 
-			std::to_string(charClass.ArmorClass), Color::Green, 1);
+			std::to_string(charClass.ArmorClass), EColor::Green, 1);
 		GEngine->Print("    \033[1mStamina : \033[22m" + 
-			std::to_string(charClass.Stamina), Color::Green, 2);
+			std::to_string(charClass.Stamina), EColor::Green, 2);
 
-		GEngine->Print("    \033[1mAbilties: \033[22m", Color::Green, 0);
+		GEngine->Print("    \033[1mAbilties: \033[22m", EColor::Green, 0);
 
 		for (int i = 0; i < charClass.charAbilties.size(); i++)
 		{
@@ -54,13 +54,13 @@ namespace CharacterCreator
 				ability.Armor > 0 ? "Armor +" + std::to_string(ability.Armor) :
 				"No effect";
 
-			GEngine->Print(ability.Name + ": " + Effect, Color::Green, 0);
-			GEngine->Print("\n\t\t\033[3m" + ability.Desc + "\033[0m", Color::Gray, 1);
-			GEngine->Print("\t      ", Color::Gray, 0);
+			GEngine->Print(ability.Name + ": " + Effect, EColor::Green, 0);
+			GEngine->Print("\n\t\t\033[3m" + ability.Desc + "\033[0m", EColor::Gray, 1);
+			GEngine->Print("\t      ", EColor::Gray, 0);
 		}
 
 		GEngine->PrintBlankLines(1);
-		GEngine->Print(border, Color::BMagenta, 2);
+		GEngine->Print(border, EColor::BMagenta, 2);
 	}
 
 
@@ -74,8 +74,8 @@ namespace CharacterCreator
 		Dialogue::CharacterCreateDialogue1();
 
 		GEngine->PrintBlankLines(1);
-		GEngine->Print("Enter your name...", Color::White, 1);
-		GEngine->Print(">> ", Color::White, 0);
+		GEngine->Print("Enter your name...", EColor::White, 1);
+		GEngine->Print(">> ", EColor::White, 0);
 
 		Input::FlushInput();
 
@@ -94,26 +94,26 @@ namespace CharacterCreator
 	void SelectClass(Player& player)
 	{
 		GEngine->ClearConsole();
-		GEngine->Print("##================================##", Color::BMagenta, 1);
-		GEngine->Print("	   Select a Class", Color::BMagenta, 1);
-		GEngine->Print("##================================##", Color::BMagenta, 1);
+		GEngine->Print("##================================##", EColor::BMagenta, 1);
+		GEngine->Print("	   Select a Class", EColor::BMagenta, 1);
+		GEngine->Print("##================================##", EColor::BMagenta, 1);
 
 		Dialogue::CharacterCreateDialogue2();
 
 		GEngine->PrintBlankLines(1);
-		GEngine->Print("Select A Class from the Options Below: ", Color::White, 1);
+		GEngine->Print("Select A Class from the Options Below: ", EColor::White, 1);
 
 		GEngine->TypeOut("1. " + Warlock.Name +
 			"\tHealth: " + std::to_string(Warlock.Health) +
 			"\tAC: " + std::to_string(Warlock.ArmorClass) +
 			"      Mana: " + std::to_string(Warlock.Stamina),
-			10ms, 0s, Color::Green, 1);
+			10ms, 0s, EColor::Green, 1);
 
 		GEngine->TypeOut("2. " + Soldier.Name +
 			"\tHealth: " + std::to_string(Soldier.Health) +
 			"\tAC: " + std::to_string(Soldier.ArmorClass) +
 			"      Stamina: " + std::to_string(Soldier.Stamina),
-			10ms, 0s, Color::Green, 2);
+			10ms, 0s, EColor::Green, 2);
 
 		Input::FlushInput();
 
@@ -123,8 +123,8 @@ namespace CharacterCreator
 		{
 			PrintStats(Warlock);
 
-			GEngine->TypeOut("[BAP] Ready to sign on the dotted line? (Y/N)", 30ms, 0s, Color::Cyan, 1);
-			GEngine->Print(">> ", Color::White, 0);
+			GEngine->TypeOut("[BAP] Ready to sign on the dotted line? (Y/N)", 30ms, 0s, EColor::Cyan, 1);
+			GEngine->Print(">> ", EColor::White, 0);
 
 			Input::FlushInput();
 
@@ -163,8 +163,8 @@ namespace CharacterCreator
 
 			PrintStats(Soldier);
 
-			GEngine->TypeOut("[BAP] Are you ready to enlist? (Y/N)", 30ms, 0s, Color::Cyan, 1);
-			GEngine->Print(">> ", Color::White, 0);
+			GEngine->TypeOut("[BAP] Are you ready to enlist? (Y/N)", 30ms, 0s, EColor::Cyan, 1);
+			GEngine->Print(">> ", EColor::White, 0);
 
 			char userChoice;
 			std::cin >> userChoice;
@@ -215,8 +215,8 @@ namespace CharacterCreator
 				}
 			}
 
-			GEngine->TypeOut("So your name is " + inputName + "? (Y/N)", 30ms, 1s, Color::White, 1);
-			GEngine->Print(" >> ", Color::White, 0);
+			GEngine->TypeOut("So your name is " + inputName + "? (Y/N)", 30ms, 1s, EColor::White, 1);
+			GEngine->Print(" >> ", EColor::White, 0);
 
 			Input::FlushInput();
 
@@ -266,9 +266,9 @@ namespace CharacterCreator
 
 	void CreateCharacter(Player& player)
 	{
-		GEngine->Print("  ##================================##", Color::BMagenta, 1);
-		GEngine->Print("             CREATE YOUR HERO", Color::BMagenta, 1);
-		GEngine->Print("  ##================================##", Color::BMagenta, 2);
+		GEngine->Print("  ##================================##", EColor::BMagenta, 1);
+		GEngine->Print("             CREATE YOUR HERO", EColor::BMagenta, 1);
+		GEngine->Print("  ##================================##", EColor::BMagenta, 2);
 		
 		CreateName(player);
 		SelectClass(player);

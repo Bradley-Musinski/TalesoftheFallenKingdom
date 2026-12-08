@@ -142,6 +142,7 @@
     <ClCompile Include="AActor.cpp" />
     <ClCompile Include="BattleSequence.cpp" />
     <ClCompile Include="Character.cpp" />
+    <ClCompile Include="Console.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="GameEngine.cpp" />
     <ClCompile Include="GameManager.cpp" />
@@ -162,7 +163,10 @@
     <ClInclude Include="Character.h" />
     <ClInclude Include="CharacterCreator.h" />
     <ClInclude Include="CharacterTypes.h" />
+    <ClInclude Include="Console.h" />
+    <ClInclude Include="CoreMinimal.h" />
     <ClInclude Include="Dialogue.h" />
+    <ClInclude Include="EColors.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="GameEngine.h" />
     <ClInclude Include="GameManager.h" />

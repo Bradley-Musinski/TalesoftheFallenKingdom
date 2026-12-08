@@ -30,8 +30,8 @@ void BattleSequence::Battle(Player& player)
 
 	for (int i = 0; i < RandNum; i++)
 	{
-		GEngine->Print("<=><=><=><=><=><=><=> FIGHT <=><=><=><=><=><=><=>", Color::BMagenta, 1);
-		GEngine->TypeOut("As you were walking down the road, enemies leap out from the shadows!", 30ms, 1000ms, Color::Gray, 1);
+		GEngine->Print("<=><=><=><=><=><=><=> FIGHT <=><=><=><=><=><=><=>", EColor::BMagenta, 1);
+		GEngine->TypeOut("As you were walking down the road, enemies leap out from the shadows!", 30ms, 1000ms, EColor::Gray, 1);
 
 		CreateEnemies(); // Creates a random enemy
 		RollForInitiative(player); // Each character (enemies and player) will roll to dictate the turn order
@@ -96,11 +96,11 @@ void BattleSequence::RollForInitiative(Player& player)
 	std::sort(turnOrder.begin(), turnOrder.end(),
 		[](Character* a, Character* b) { return a->Initiative() > b->Initiative(); });
 
-	GEngine->Print("<=><=><=> TURN ORDER <=><=><=>", Color::Blue, 1);
+	GEngine->Print("<=><=><=> TURN ORDER <=><=><=>", EColor::Blue, 1);
 
 	for (Character* c : turnOrder)
 	{
-		GEngine->Print("Name: " + c->charStats.Name + " | Initiative: " + std::to_string(c->Initiative()), Color::Blue, 1);
+		GEngine->Print("Name: " + c->charStats.Name + " | Initiative: " + std::to_string(c->Initiative()), EColor::Blue, 1);
 	}
 
 	GEngine->WaitForKey(); // Waits for the user to enter any key to continue
@@ -124,8 +124,8 @@ void BattleSequence::CharacterStats(Player& player, const std::vector<Character*
 			return text;
 		};
 
-	GEngine->Print(pad("<=><=><=> Your Team <=><=><=>", leftWidth), Color::Green, 0);
-	GEngine->Print(pad("<=><=><=> Enemy Team <=><=><=>", rightWidth), Color::Red, 1);
+	GEngine->Print(pad("<=><=><=> Your Team <=><=><=>", leftWidth), EColor::Green, 0);
+	GEngine->Print(pad("<=><=><=> Enemy Team <=><=><=>", rightWidth), EColor::Red, 1);
 
 	// Lines for the left column (health clamped so it never shows below 0)
 	std::vector<std::string> playerLines;
@@ -155,22 +155,22 @@ void BattleSequence::CharacterStats(Player& player, const std::vector<Character*
 		std::string left = (i < playerLines.size()) ? playerLines[i] : "";
 		std::string right = (i < enemyLines.size()) ? enemyLines[i] : "";
 
-		GEngine->Print(pad(left, leftWidth), Color::Green, 0);
-		GEngine->Print(pad(right, rightWidth), Color::Red, 1);
+		GEngine->Print(pad(left, leftWidth), EColor::Green, 0);
+		GEngine->Print(pad(right, rightWidth), EColor::Red, 1);
 	}
 
-	GEngine->Print("", Color::White, 1);
+	GEngine->Print("", EColor::White, 1);
 }
 
 void BattleSequence::DrawBattleScreen(Player& player, const std::vector<Character*>& enemies, int round) const
 {
 	GEngine->ClearConsole();
 
-	GEngine->Print("<=><=><=><=><=><=><=> CHARACTER STATS <=><=><=><=><=><=><=>", Color::Gold, 2);
+	GEngine->Print("<=><=><=><=><=><=><=> CHARACTER STATS <=><=><=><=><=><=><=>", EColor::Gold, 2);
 	CharacterStats(player, enemies);
-	GEngine->Print("<=><=><=><=><=><=><=><=><=><=><=><=><=><=><=><=><=><=><=><=>", Color::Gold, 2);
+	GEngine->Print("<=><=><=><=><=><=><=><=><=><=><=><=><=><=><=><=><=><=><=><=>", EColor::Gold, 2);
 
-	GEngine->Print("--- Round " + std::to_string(round) + " ---", Color::Gold, 1);
+	GEngine->Print("--- Round " + std::to_string(round) + " ---", EColor::Gold, 1);
 }
 
 void BattleSequence::DrawStatsAtTop(Player& player, const std::vector<Character*>& enemies) const
@@ -194,16 +194,16 @@ void BattleSequence::DrawStatsAtTop(Player& player, const std::vector<Character*
 void BattleSequence::BattleMenu(Player& player, const std::vector<Character*>& enemies)
 {
 	Input::FlushInput();
-	GEngine->TypeOut(":: It's your turn! ::", 30ms, 1000ms, Color::Green, 1);
+	GEngine->TypeOut(":: It's your turn! ::", 30ms, 1000ms, EColor::Green, 1);
 
 	while (true)
 	{
 
-		GEngine->TypeOut(":: Type an Option from Below ::", 30ms, 1000ms, Color::Green, 1);
-		GEngine->TypeOut(": Basic Attack", 1ms, 1ms, Color::Green, 1);
-		GEngine->TypeOut(": Abilities", 1ms, 1ms, Color::Green, 1);
-		GEngine->TypeOut(": Bag", 1ms, 1ms, Color::Green, 1);
-		GEngine->TypeOut(">> ", 1ms, 1ms, Color::White, 0);
+		GEngine->TypeOut(":: Type an Option from Below ::", 30ms, 1000ms, EColor::Green, 1);
+		GEngine->TypeOut(": Basic Attack", 1ms, 1ms, EColor::Green, 1);
+		GEngine->TypeOut(": Abilities", 1ms, 1ms, EColor::Green, 1);
+		GEngine->TypeOut(": Bag", 1ms, 1ms, EColor::Green, 1);
+		GEngine->TypeOut(">> ", 1ms, 1ms, EColor::White, 0);
 
 		std::string BOM;
 		getline(std::cin, BOM);
@@ -250,7 +250,7 @@ void BattleSequence::RunCombat(Player& player)
 	}
 
 	GEngine->ClearConsole();
-	GEngine->Print("<=><=><=><=><=> BATTLE START <=><=><=><=><=>", Color::BMagenta, 1);
+	GEngine->Print("<=><=><=><=><=> BATTLE START <=><=><=><=><=>", EColor::BMagenta, 1);
 	std::this_thread::sleep_for(1s);
 
 	int round = 1;
@@ -293,12 +293,12 @@ void BattleSequence::RunCombat(Player& player)
 
 	if (player.IsAlive())
 	{
-		GEngine->TypeOut(" :: Victory! All enemies have been defeated! ::", 30ms, 1000ms, Color::Cyan, 1);
+		GEngine->TypeOut(" :: Victory! All enemies have been defeated! ::", 30ms, 1000ms, EColor::Cyan, 1);
 		player.playerLeaderboard.TotalWins += 1;
 	}
 	else
 	{
-		GEngine->TypeOut(":: You have fallen... ::", 30ms, 1000ms, Color::Red, 1);
+		GEngine->TypeOut(":: You have fallen... ::", 30ms, 1000ms, EColor::Red, 1);
 		player.playerLeaderboard.TotalLoss += 1;
 	}
 
@@ -318,12 +318,12 @@ Character* BattleSequence::ChooseTarget(const std::vector<Character*>& enemies) 
 		}
 	}
 
-	GEngine->Print(":: Choose a Target by Entering the Number Next to the Enemy ::", Color::White, 1);
+	GEngine->Print(":: Choose a Target by Entering the Number Next to the Enemy ::", EColor::White, 1);
 
 	for (size_t i = 0; i < targets.size(); i++)
 	{
 		GEngine->Print(std::to_string(i + 1) + ". " + targets[i]->charStats.Name
-			+ " | Health: " + std::to_string(targets[i]->charStats.Health), Color::White, 1);
+			+ " | Health: " + std::to_string(targets[i]->charStats.Health), EColor::White, 1);
 	}
 
 	int targetChoice = Input::GetInput(">> ", 1, static_cast<int>(targets.size()));
@@ -333,14 +333,14 @@ Character* BattleSequence::ChooseTarget(const std::vector<Character*>& enemies) 
 void BattleSequence::Abilities(Player& player, const std::vector<Character*>& enemies)
 {
 	// 1. Pick a spell
-	GEngine->Print(":: Choose an Ability ::", Color::White, 1);
+	GEngine->Print(":: Choose an Ability ::", EColor::White, 1);
 
 	int abilityCount = static_cast<int>(player.charAbilities.abilities.size());
 
 	for (int i = 0; i < abilityCount; i++)
 	{
 		GEngine->Print(std::to_string(i + 1) + ". " + player.charAbilities.abilities[i].Name
-			+ " | Damage: " + std::to_string(player.charAbilities.abilities[i].MinDamage) + " - " + std::to_string(player.charAbilities.abilities[i].MaxDamage), Color::White, 1);
+			+ " | Damage: " + std::to_string(player.charAbilities.abilities[i].MinDamage) + " - " + std::to_string(player.charAbilities.abilities[i].MaxDamage), EColor::White, 1);
 	}
 
 	int spellChoice = Input::GetInput(">> ", 1, abilityCount);
@@ -354,7 +354,7 @@ void BattleSequence::Abilities(Player& player, const std::vector<Character*>& en
 		int damage = UMath::RandRange(player.charAbilities.abilities[spellChoice - 1].MinDamage, player.charAbilities.abilities[spellChoice - 1].MaxDamage);
 
 		GEngine->Print(player.charAbilities.abilities[spellChoice - 1].Name + " hits " + target->charStats.Name
-			+ " for " + std::to_string(damage) + "!", Color::Green, 1);
+			+ " for " + std::to_string(damage) + "!", EColor::Green, 1);
 
 
 		player.playerLeaderboard.TotalDamageGiven += damage;
@@ -363,7 +363,7 @@ void BattleSequence::Abilities(Player& player, const std::vector<Character*>& en
 	else
 	{
 		GEngine->Print(":: " + player.charAbilities.abilities[spellChoice - 1].Name + " misses "
-			+ target->charStats.Name + "! ::", Color::Gray, 1);
+			+ target->charStats.Name + "! ::", EColor::Gray, 1);
 	}
 
 
@@ -375,7 +375,7 @@ bool BattleSequence::Bag(Player& player)
 
 	if (ItemList.empty())
 	{
-		GEngine->Print(":: Your inventory is empty ::", Color::White, 1);
+		GEngine->Print(":: Your inventory is empty ::", EColor::White, 1);
 		system("pause");
 		GEngine->ClearLastLine(8);
 		return false;
@@ -385,11 +385,11 @@ bool BattleSequence::Bag(Player& player)
 	{
 		std::string LastItemName = ItemList[i].ItemData.ItemName;
 
-		GEngine->Print(ItemList[i].ItemData.ItemName + " | " + std::to_string(ItemList[i].ItemData.NumStack), Color::White);
+		GEngine->Print(ItemList[i].ItemData.ItemName + " | " + std::to_string(ItemList[i].ItemData.NumStack), EColor::White);
 
 		if (ItemList[i].ItemData.ItemName == LastItemName && ItemList[i].ItemData.bIsStackable)
 		{
-			GEngine->Print(" | Restores " + std::to_string(ItemList[i].ItemData.Amount) + "hp", Color::White);
+			GEngine->Print(" | Restores " + std::to_string(ItemList[i].ItemData.Amount) + "hp", EColor::White);
 		}
 
 
@@ -398,7 +398,7 @@ bool BattleSequence::Bag(Player& player)
 
 	while (true)
 	{
-		GEngine->Print(":: Which Item Would You Like to Use? (type the item you wish to use or 'back' to cancel) ::", Color::Green, 1);
+		GEngine->Print(":: Which Item Would You Like to Use? (type the item you wish to use or 'back' to cancel) ::", EColor::Green, 1);
 
 		std::string typed;
 		std::getline(std::cin, typed);
@@ -426,7 +426,7 @@ bool BattleSequence::Bag(Player& player)
 			}
 		}
 
-		GEngine->Print(":: You don't have that item. ::", Color::Red, 1);
+		GEngine->Print(":: You don't have that item. ::", EColor::Red, 1);
 		std::this_thread::sleep_for(2s);
 		GEngine->ClearLastLine(3);
 	}

@@ -16,9 +16,6 @@
     <Filter Include="Misc">
       <UniqueIdentifier>{9788fe2b-5253-474b-a3e9-ca4ea668a08d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine">
-      <UniqueIdentifier>{284b8c51-550a-424b-a1ab-2866b6884bef}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Session">
       <UniqueIdentifier>{2ebc6598-2e6d-4b30-907b-083b04e6659e}</UniqueIdentifier>
     </Filter>
@@ -45,9 +42,6 @@
     </Filter>
     <Filter Include="Manager">
       <UniqueIdentifier>{e048c132-581c-44f8-925c-5946bf4efba8}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\Engine Utils">
-      <UniqueIdentifier>{37379f36-d412-4dfe-9ba8-8a54ece03585}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\Main">
       <UniqueIdentifier>{73ced23d-8720-4a69-a40d-04c15af5660c}</UniqueIdentifier>
@@ -79,10 +73,22 @@
     <Filter Include="Source Files\GObject\AActor\Characters\Player">
       <UniqueIdentifier>{da39f4f5-cb6d-4d1b-9cf4-e6ec72fb6e86}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Core">
+      <UniqueIdentifier>{cf6d3597-0068-4662-b6d5-62919ce08823}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Engine">
+      <UniqueIdentifier>{284b8c51-550a-424b-a1ab-2866b6884bef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Engine\Engine Utils">
+      <UniqueIdentifier>{37379f36-d412-4dfe-9ba8-8a54ece03585}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Console">
+      <UniqueIdentifier>{15732d5b-3199-4632-b61d-ed57dd37de1a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="GameEngine.cpp">
-      <Filter>Engine</Filter>
+      <Filter>Core\Engine</Filter>
     </ClCompile>
     <ClCompile Include="AActor.cpp">
       <Filter>Source Files\GObject\AActor</Filter>
@@ -129,10 +135,13 @@
     <ClCompile Include="Store.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Console.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GameEngine.h">
-      <Filter>Engine</Filter>
+      <Filter>Core\Engine</Filter>
     </ClInclude>
     <ClInclude Include="GameSession.h">
       <Filter>Session</Filter>
@@ -147,7 +156,7 @@
       <Filter>Header Files\GObject\AActor</Filter>
     </ClInclude>
     <ClInclude Include="UMath.h">
-      <Filter>Engine\Engine Utils</Filter>
+      <Filter>Core\Engine\Engine Utils</Filter>
     </ClInclude>
     <ClInclude Include="Menus.h">
       <Filter>Misc\UI</Filter>
@@ -204,6 +213,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Store.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CoreMinimal.h">
+      <Filter>Core\Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="EColors.h">
+      <Filter>Core\Console</Filter>
+    </ClInclude>
+    <ClInclude Include="Console.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

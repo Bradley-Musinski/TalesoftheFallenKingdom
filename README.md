@@ -9,6 +9,27 @@ When I started writing this project, it was for a class assignment. The assignme
 
 Initially, it was supposed to be a console-based RPG game. Although, the project remained an RPG game, I took a different approach from my peers and challenge myself beyond what was expect of me. Rather than simply developing a standalone RPG, I built the game on top of a basic, custom game engine written entirely in C++. 
 
+
+## Architecture
+
+While I was working on the project, I kept thinking about the architecture. Now, I don't recommend deciding on your architecture while writing your project. Now, that isn't to say that your architecture should neve change throughout development. Although, I wouldn't recommend making major architectural decisions midway through development, as doing so can create unnecessary work and lead to refactoring previously implemented systems. However, the biggest lesson I learned was the importance of establishing a solid architectural foundation before diving into development. These foundations include establish coding standards, naming conventions, casing conventions, structure, class responsibilities, etc. 
+
+When I started thinking about the architectural foundation, my instructor recommended using what I already know. My first exposer to programming in C++ started with Unreal Engine. I eventually got used to their naming convention, case convention, and overall their architectural foundation. So, I brought that same foundation to my project. 
+
+#### Naming Conventions
+- E - Enumerations
+	- ECharacterState
+- F - Structures
+	- Ex: FCharacterData
+
+#### Casing Conventions
+- Casing
+	- Variables and members use PascalCase
+		- i.e. CurrentHealth, MaxHealth, RunSpeed
+	- Parameters use PascalCase
+		- i.e. Amount, Color,
+
+
 ## 📢 &nbsp; Weekly Stand Up
 
 Each week I will summarize my milestone activity and progress by writing a stand-up. A stand-up is meant to be a succinct update on how things are going. Use these prompts as a guide on what to write about:

@@ -34,7 +34,7 @@ namespace Screens
         GEngine->PrintBlankLines(4);
         for (const std::string& line : BannerLines)
         {
-            GEngine->Print("\t\t\t\t  " + line, Color::Red, 1);
+            GEngine->Print("\t\t\t\t  " + line, EColor::Red, 1);
         }
         GEngine->PrintBlankLines(1);
     }
@@ -44,11 +44,11 @@ namespace Screens
     {
         GEngine->ClearConsole();
 
-        GEngine->Print(("\t\t\t\t\t======--------------------------======"), Color::Red, 1);
-        GEngine->Print("\t\t\t\t\t|==|            CREDITS           |==|", Color::Red, 1);
-        GEngine->Print("\t\t\t\t\t======--------------------------======", Color::Red, 1);
+        GEngine->Print(("\t\t\t\t\t======--------------------------======"), EColor::Red, 1);
+        GEngine->Print("\t\t\t\t\t|==|            CREDITS           |==|", EColor::Red, 1);
+        GEngine->Print("\t\t\t\t\t======--------------------------======", EColor::Red, 1);
 
-        GEngine->Print("\t\t\t\t\t\t   Bradley Musinski", Color::Red, 2);
+        GEngine->Print("\t\t\t\t\t\t   Bradley Musinski", EColor::Red, 2);
 
         GEngine->WaitForKey();
         GEngine->ClearConsole();
@@ -56,24 +56,24 @@ namespace Screens
 
     inline void GoodbyeMessage()
     {
-        GEngine->Print("\t\t\t\t\t======--------------------------======", Color::Red, 1);
-        GEngine->Print("\t\t\t\t\t|==|            GoodBye :)        |==|", Color::Red, 1);
-        GEngine->Print("\t\t\t\t\t======--------------------------======", Color::Red, 1);
+        GEngine->Print("\t\t\t\t\t======--------------------------======", EColor::Red, 1);
+        GEngine->Print("\t\t\t\t\t|==|            GoodBye :)        |==|", EColor::Red, 1);
+        GEngine->Print("\t\t\t\t\t======--------------------------======", EColor::Red, 1);
     }
 
     inline void MenuOptions()
     {
-        GEngine->Print("\t\t\t\t\t\t - 1. New Adventure -", Color::Red, 1);
-        GEngine->Print("\t\t\t\t\t\t   - 2. Load Game -", Color::Red, 1);
-        GEngine->Print("\t\t\t\t\t\t    - 3. Credits -", Color::Red, 1);
-        GEngine->Print("\t\t\t\t\t\t   - 4. Quit Game -", Color::Red, 1);
+        GEngine->Print("\t\t\t\t\t\t - 1. New Adventure -", EColor::Red, 1);
+        GEngine->Print("\t\t\t\t\t\t   - 2. Load Game -", EColor::Red, 1);
+        GEngine->Print("\t\t\t\t\t\t    - 3. Credits -", EColor::Red, 1);
+        GEngine->Print("\t\t\t\t\t\t   - 4. Quit Game -", EColor::Red, 1);
     }
 
     inline void BattleOptions()
     {
-        GEngine->Print("Select an option:", Color::Green, 1);
-        GEngine->Print("- Basic Attack -", Color::White, 1);
-        GEngine->Print("- Abilities -", Color::White, 1);
-        GEngine->Print("- Items -", Color::White, 1);
+        GEngine->Print("Select an option:", EColor::Green, 1);
+        GEngine->Print("- Basic Attack -", EColor::White, 1);
+        GEngine->Print("- Abilities -", EColor::White, 1);
+        GEngine->Print("- Items -", EColor::White, 1);
     }
 } 
