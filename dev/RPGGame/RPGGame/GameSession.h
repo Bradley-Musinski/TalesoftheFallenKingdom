@@ -1,30 +1,33 @@
 #pragma once
-#include "Helper.h"
 
-class GameEngine;
+class Player;
 
 class GameSession
 {
 public:
-	GameSession(GameEngine& _engine)
-		: Engine(_engine)
+
+	GameSession() 
 	{}
 
 	void StartSession();
-	void SafeZone();
-	void BattleSequence();
+	void SafeZone(Player& player);
+	void BattleMode(Player& player);
 
-	void CreateCharacter();
+	void CreateCharacter(Player& player);
+
+	void GameLoop(Player& player);
 
 	bool GetIsNewGame() const { return bIsNewGame; }
 	void SetIsNewGame() { bIsNewGame = true; }
 
+	void RequestSessionEnd() { bIsLooping = false; }
+
 	void SaveGame();
+	void SetSaveFile(std::string file) { saveFile = file; }
 
 private:
-	GameEngine& Engine;
-
+	std::string saveFile = "";
 	bool bIsNewGame = false;
-	bool bIsLooping = true;
+	bool bIsLooping;
 };
 

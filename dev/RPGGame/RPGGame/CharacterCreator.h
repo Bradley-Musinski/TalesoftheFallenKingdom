@@ -1,8 +1,10 @@
 #pragma once
+#include "SaveSystem.h"
 #include "Player.h"
 #include "Dialogue.h"
 #include "Input.h"
 #include "CharacterTypes.h"
+
 
 using namespace std::chrono_literals;
 
@@ -14,7 +16,9 @@ namespace CharacterCreator
 	void ApplyClass(Player& player, const CharacterTypes& charClass)
 	{
 		player.charStats.ClassName = charClass.Name;
-		player.charStats.Health = charClass.Health;
+		player.charStats.MaxHealth = charClass.Health;
+		player.charStats.Health = player.charStats.MaxHealth;
+		player.charStats.Attack = charClass.Attack;
 		player.charStats.ArmorClass = charClass.ArmorClass;
 		player.charStats.Stamina = charClass.Stamina;
 		player.charAbilities.abilities = charClass.charAbilties;
@@ -29,11 +33,14 @@ namespace CharacterCreator
 		GEngine->Print(titlePad + charClass.Name, Color::BMagenta, 1);
 		GEngine->Print(border, Color::BMagenta, 2);
 
-		GEngine->Print("    \033[1mDesc: \033[0m" + charClass.Desc, Color::White, 2);
+		GEngine->Print("    \033[1mDesc: \033[0m" + charClass.Desc, Color::Gray, 2);
 
-		GEngine->Print("    \033[1mHP      : \033[22m" + std::to_string(charClass.Health), Color::Green, 1);
-		GEngine->Print("    \033[1mAC      : \033[22m" + std::to_string(charClass.ArmorClass), Color::Green, 1);
-		GEngine->Print("    \033[1mStamina : \033[22m" + std::to_string(charClass.Stamina), Color::Green, 2);
+		GEngine->Print("    \033[1mHP      : \033[22m" + 
+			std::to_string(charClass.Health), Color::Green, 1);
+		GEngine->Print("    \033[1mAC      : \033[22m" + 
+			std::to_string(charClass.ArmorClass), Color::Green, 1);
+		GEngine->Print("    \033[1mStamina : \033[22m" + 
+			std::to_string(charClass.Stamina), Color::Green, 2);
 
 		GEngine->Print("    \033[1mAbilties: \033[22m", Color::Green, 0);
 
@@ -42,30 +49,35 @@ namespace CharacterCreator
 			const CharacterAbility& ability = charClass.charAbilties[i];
 
 			const std::string Effect =
-				ability.Damage > 0 ? "Damage " + std::to_string(ability.Damage) :
+				ability.MinDamage > 0 ? "Damage " + std::to_string(ability.MinDamage) + " - " + std::to_string(ability.MaxDamage) :
 				ability.Health > 0 ? "Heals " + std::to_string(ability.Health) :
 				ability.Armor > 0 ? "Armor +" + std::to_string(ability.Armor) :
 				"No effect";
 
 			GEngine->Print(ability.Name + ": " + Effect, Color::Green, 0);
-			GEngine->Print("\n\t\t\033[3m" + ability.Desc + "\033[0m", Color::White, 1);
-			GEngine->Print("\t      ", Color::White, 0);
+			GEngine->Print("\n\t\t\033[3m" + ability.Desc + "\033[0m", Color::Gray, 1);
+			GEngine->Print("\t      ", Color::Gray, 0);
 		}
 
 		GEngine->PrintBlankLines(1);
 		GEngine->Print(border, Color::BMagenta, 2);
 	}
 
+
+	// ##===================##
+	//			  CREATE NAME
+	// ##===================##
+
 	void CreateName(Player& player)
 	{
-		GEngine->ClearConsole();
 
-		GEngine->Print("  ##================================##", Color::BMagenta, 1);
-		GEngine->Print("             CREATE YOUR HERO", Color::BMagenta, 1);
-		GEngine->Print("  ##================================##", Color::BMagenta, 2);
+		Dialogue::CharacterCreateDialogue1();
 
-		GEngine->TypeOut("[BAP] Every legend needs a name. What's yours?", 30ms, 1s, Color::Cyan, 2);
+		GEngine->PrintBlankLines(1);
+		GEngine->Print("Enter your name...", Color::White, 1);
 		GEngine->Print(">> ", Color::White, 0);
+
+		Input::FlushInput();
 
 		std::string inputName;
 		getline(std::cin, inputName);
@@ -75,13 +87,21 @@ namespace CharacterCreator
 
 	}
 
+	// ##===================##
+	//			  SELECT CLASS
+	// ##===================##
+
 	void SelectClass(Player& player)
 	{
 		GEngine->ClearConsole();
 		GEngine->Print("##================================##", Color::BMagenta, 1);
 		GEngine->Print("	   Select a Class", Color::BMagenta, 1);
 		GEngine->Print("##================================##", Color::BMagenta, 1);
-		GEngine->TypeOut("[BAP] Now, " + player.charStats.Name + ", let's select your class.", 30ms, 1s, Color::Cyan, 2);
+
+		Dialogue::CharacterCreateDialogue2();
+
+		GEngine->PrintBlankLines(1);
+		GEngine->Print("Select A Class from the Options Below: ", Color::White, 1);
 
 		GEngine->TypeOut("1. " + Warlock.Name +
 			"\tHealth: " + std::to_string(Warlock.Health) +
@@ -95,22 +115,18 @@ namespace CharacterCreator
 			"      Stamina: " + std::to_string(Soldier.Stamina),
 			10ms, 0s, Color::Green, 2);
 
-		int ClassSelection = Input::GetInput(">> ", 1, 2);
+		Input::FlushInput();
 
+		int ClassSelection = Input::GetInput(">> ", 1, 2);
 
 		if (ClassSelection == 1)
 		{
-			GEngine->PrintBlankLines(1);
-			GEngine->TypeOut("[BAP] A Warlock, huh? Making deals with mysterious patrons already?", 30ms, 1s, Color::Cyan, 1);
-			GEngine->TypeOut("[BAP] Bold. I like it!", 30ms, 1s, Color::Cyan, 2);
-
-			const std::string border = "  ##" + std::string(Soldier.Desc.size() + 4, '=') + "##";
-			const std::string titlePad((Warlock.Desc.size() + 8 - Warlock.Name.size()) / 2, ' ');
-
 			PrintStats(Warlock);
 
 			GEngine->TypeOut("[BAP] Ready to sign on the dotted line? (Y/N)", 30ms, 0s, Color::Cyan, 1);
 			GEngine->Print(">> ", Color::White, 0);
+
+			Input::FlushInput();
 
 			char userChoice;
 			std::cin >> userChoice;
@@ -120,6 +136,8 @@ namespace CharacterCreator
 				std::cin.ignore();
 				GEngine->ClearConsole();
 				ApplyClass(player, Warlock);
+
+				Dialogue::CharacterWarlockDialogue1();
 			}
 			else if (userChoice == 'N' or userChoice == 'n')
 			{
@@ -142,8 +160,6 @@ namespace CharacterCreator
 		else
 		{
 			GEngine->PrintBlankLines(1);
-			GEngine->TypeOut("[BAP] A Soldier! Nothing beats a good sword and a steady arm.", 30ms, 1s, Color::Cyan, 1);
-			GEngine->TypeOut("[BAP] Solid choice!", 30ms, 1s, Color::Cyan, 2);
 
 			PrintStats(Soldier);
 
@@ -157,6 +173,9 @@ namespace CharacterCreator
 			{
 				std::cin.ignore();
 				ApplyClass(player, Soldier);
+				GEngine->ClearConsole();
+
+				Dialogue::CharacterSoldierDialogue1();
 			}
 			else if (userChoice == 'N' or userChoice == 'n')
 			{
@@ -196,23 +215,24 @@ namespace CharacterCreator
 				}
 			}
 
-			GEngine->TypeOut("Are you sure this is correct (Y/N): " + inputName, 30ms, 1s, Color::White, 1);
+			GEngine->TypeOut("So your name is " + inputName + "? (Y/N)", 30ms, 1s, Color::White, 1);
 			GEngine->Print(" >> ", Color::White, 0);
+
+			Input::FlushInput();
 
 			char userChoice;
 			std::cin >> userChoice;
 
+			GEngine->PrintBlankLines(1);
+
 			if (userChoice == 'Y' or userChoice == 'y')
 			{
 				std::cin.ignore();
-				GEngine->TypeOut("[BAP] So your name is " + inputName + "?", 30ms, 1s, Color::Cyan, 1);
-				GEngine->TypeOut("[BAP] What a fitting name for a legend!", 30ms, 1s, Color::Cyan, 1);
 				player.Name(inputName); // Sets the inputted name to the character's name located in the struct CharacterStats
 			}
 			else if (userChoice == 'N' or userChoice == 'n')
 			{
 				std::cin.ignore();
-				GEngine->ClearConsole();
 				CreateName(player);// Recursively restarts name creation if the input is 'N'
 
 			}
@@ -235,14 +255,28 @@ namespace CharacterCreator
 		}
 	}
 
-	void CreateCharacter(Player& player)
+	void ShowStats(Player& player)
 	{
-		Dialogue::CharacterCreateDialogue();
-		CreateName(player);
-		SelectClass(player);
+		GEngine->ClearConsole();
+		player.PrintStats();
+
+		system("pause");
+
 	}
 
+	void CreateCharacter(Player& player)
+	{
+		GEngine->Print("  ##================================##", Color::BMagenta, 1);
+		GEngine->Print("             CREATE YOUR HERO", Color::BMagenta, 1);
+		GEngine->Print("  ##================================##", Color::BMagenta, 2);
+		
+		CreateName(player);
+		SelectClass(player);
+		player.StartingInvetory();
+		SaveSystem::SaveGame(player);
 
+		GEngine->ClearConsole();
+	}
 
 };
 

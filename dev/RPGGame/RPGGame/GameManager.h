@@ -1,21 +1,16 @@
 #pragma once
 
-class GameEngine;
-
 class GameManager
 {
 public:
-	GameManager(GameEngine& _engine)
-		: Engine(_engine)
-	{}
+	GameManager() {};
 	
 	void MainMenu();
 
-	void LoadGame();
+	std::string LoadGame();
 	
 
 private:
-	GameEngine& Engine;
 
 
 };

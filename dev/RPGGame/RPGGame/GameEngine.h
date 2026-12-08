@@ -4,7 +4,8 @@
 #include <thread>
 #include <chrono>
 #include <memory>
-#include "Helper.h"
+#include <conio.h> // console input/ouput - meant for reading keys directly from the keyboard
+#include <windows.h>
 
 using namespace std::chrono_literals;
 
@@ -19,9 +20,11 @@ extern GameEngine* GEngine;
 enum class Color
 {
 	Red,
+	Dark_Red,
 	Blue,
 	Green,
 	Yellow,
+	Gold,
 	Brown,
 	Magenta,
 	BMagenta,
@@ -75,13 +78,14 @@ public:
 	void RequesetQuit() { bIsRunning = false; }
 
 	void PrintBlankLines(int numOfBlankLines);
-	template <typename T> void Print(const T& message, Color color, int numOfBlankLines);
-	template <typename T> void TypeOut(const T& message, std::chrono::milliseconds delayMs, std::chrono::seconds delayLine, Color color, int BlankLines);
+	template <typename T> void Print(const T& message, Color color = Color::White, int numOfBlankLines = 0);
+	template <typename T> void TypeOut(const T& message, std::chrono::milliseconds delayMs, std::chrono::milliseconds, Color color = Color::White, int BlankLines = 0);
 	void ErrorMessage(std::string message);
-	void ClearLastLine();
+	void ClearLastLine(int LineAmt);
 
+	void WaitForKey();
 	void ClearConsole();
-	void Continue();
+
 
 
 private:
@@ -100,11 +104,17 @@ inline void GameEngine::Print(const T& message, Color color, int numOfBlankLines
 	case Color::Red:     
 		std::cout << "\033[31m"; 
 		break;
+	case Color::Dark_Red:
+		std::cout << "\033[36m";
+		break;
 	case Color::Green:   
 		std::cout << "\033[32m"; 
 		break;
 	case Color::Yellow:  
 		std::cout << "\033[33m"; 
+		break;
+	case Color::Gold:
+		std::cout << "\033[1;38;5;220m";
 		break;
 	case Color::Blue:    
 		std::cout << "\033[34m"; 
@@ -137,13 +147,35 @@ inline void GameEngine::Print(const T& message, Color color, int numOfBlankLines
 }
 
 template<typename T>
-inline void GameEngine::TypeOut(const T& message, std::chrono::milliseconds delayMs, std::chrono::seconds delayLine, Color color, int BlankLines)
+inline void GameEngine::TypeOut(const T& message, std::chrono::milliseconds delayMs, std::chrono::milliseconds delayLine, Color color, int BlankLines)
 {
+	bool skip = false;
+
 	for (char c : message)
 	{
+
+		// If user hits enter it will print the rest of the message instantly
+		if (!skip && _kbhit()) // checks to see the the key has been pressed
+		{
+			if (_getch() == 13) // Reads only one keey right away, without needing enter and without showing it on screen
+			{
+				skip = true;
+			}
+		}
+
+		if (skip)
+		{
+			Print(c, color, 0);
+			continue;
+		}
+
 		Print(c, color, 0);
+		std::cout << std::flush;
 		std::this_thread::sleep_for((delayMs));
+
+
 	}
+
 
 	std::this_thread::sleep_for((delayLine));
 	PrintBlankLines(BlankLines);
