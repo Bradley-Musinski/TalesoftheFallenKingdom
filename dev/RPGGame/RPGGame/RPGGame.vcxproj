@@ -111,6 +111,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>Source\Core\Engine;Source\Core\Console;Source\Core;Source\GameFramework\AActor;Source\GameFramework\GObject;Source\GameFramework;Source;Game\Game;Game;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -139,53 +140,52 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="AActor.cpp" />
-    <ClCompile Include="BattleSequence.cpp" />
-    <ClCompile Include="Character.cpp" />
-    <ClCompile Include="Console.cpp" />
-    <ClCompile Include="Enemy.cpp" />
-    <ClCompile Include="GameEngine.cpp" />
-    <ClCompile Include="GameManager.cpp" />
-    <ClCompile Include="GameSession.cpp" />
-    <ClCompile Include="Goblin.cpp" />
-    <ClCompile Include="Inventory.cpp" />
-    <ClCompile Include="Item.cpp" />
-    <ClCompile Include="Kobald.cpp" />
-    <ClCompile Include="Player.cpp" />
+    <ClCompile Include="Game\BattleSequence.cpp" />
+    <ClCompile Include="Game\Character.cpp" />
+    <ClCompile Include="Game\Enemy.cpp" />
+    <ClCompile Include="Game\Game\GameManager.cpp" />
+    <ClCompile Include="Game\Game\GameSession.cpp" />
+    <ClCompile Include="Game\Goblin.cpp" />
+    <ClCompile Include="Game\Inventory.cpp" />
+    <ClCompile Include="Game\Item.cpp" />
+    <ClCompile Include="Game\Kobald.cpp" />
+    <ClCompile Include="Game\Player.cpp" />
+    <ClCompile Include="Game\Skeleton.cpp" />
+    <ClCompile Include="Game\Store.cpp" />
+    <ClCompile Include="Game\Town.cpp" />
     <ClCompile Include="RPGGame.cpp" />
-    <ClCompile Include="Store.cpp" />
-    <ClCompile Include="Town.cpp" />
-    <ClCompile Include="Skeleton.cpp" />
+    <ClCompile Include="Source\Core\Console\Console.cpp" />
+    <ClCompile Include="Source\Core\Engine\GameEngine.cpp" />
+    <ClCompile Include="Source\GameFramework\AActor\AActor.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="AActor.h" />
-    <ClInclude Include="BattleSequence.h" />
     <ClInclude Include="Character.h" />
-    <ClInclude Include="CharacterCreator.h" />
-    <ClInclude Include="CharacterTypes.h" />
-    <ClInclude Include="Console.h" />
-    <ClInclude Include="CoreMinimal.h" />
-    <ClInclude Include="Dialogue.h" />
-    <ClInclude Include="EColors.h" />
     <ClInclude Include="Enemy.h" />
-    <ClInclude Include="GameEngine.h" />
-    <ClInclude Include="GameManager.h" />
-    <ClInclude Include="GameSession.h" />
+    <ClInclude Include="Game\Abilties.h" />
+    <ClInclude Include="Game\CharacterCreator.h" />
+    <ClInclude Include="Game\CharacterTypes.h" />
+    <ClInclude Include="Game\Dialogue.h" />
+    <ClInclude Include="Game\Game\GameManager.h" />
+    <ClInclude Include="Game\Game\GameSession.h" />
+    <ClInclude Include="Game\Input.h" />
+    <ClInclude Include="Game\Item.h" />
+    <ClInclude Include="Game\Menus.h" />
+    <ClInclude Include="Game\SaveSystem.h" />
+    <ClInclude Include="Game\Screens.h" />
+    <ClInclude Include="Game\Store.h" />
+    <ClInclude Include="Game\Town.h" />
     <ClInclude Include="Goblin.h" />
-    <ClInclude Include="Input.h" />
     <ClInclude Include="Inventory.h" />
     <ClInclude Include="Item.h" />
-    <ClInclude Include="ItemFactory.h" />
     <ClInclude Include="Kobald.h" />
-    <ClInclude Include="Menus.h" />
     <ClInclude Include="Player.h" />
-    <ClInclude Include="Store.h" />
-    <ClInclude Include="Town.h" />
-    <ClInclude Include="SaveSystem.h" />
-    <ClInclude Include="Screens.h" />
-    <ClInclude Include="Abilties.h" />
+    <ClInclude Include="Source\Core\Console\Console.h" />
+    <ClInclude Include="Source\Core\Console\EColors.h" />
+    <ClInclude Include="Source\Core\Core\CoreMinimal.h" />
+    <ClInclude Include="Source\Core\Engine\GameEngine.h" />
+    <ClInclude Include="Source\GameFramework\AActor\AActor.h" />
     <ClInclude Include="Skeleton.h" />
-    <ClInclude Include="UMath.h" />
+    <ClInclude Include="Source\UMath.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -79,106 +79,70 @@
     <Filter Include="Core\Engine">
       <UniqueIdentifier>{284b8c51-550a-424b-a1ab-2866b6884bef}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Core\Engine\Engine Utils">
-      <UniqueIdentifier>{37379f36-d412-4dfe-9ba8-8a54ece03585}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Core\Console">
       <UniqueIdentifier>{15732d5b-3199-4632-b61d-ed57dd37de1a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Core\Math">
+      <UniqueIdentifier>{c7f406a9-6f13-4861-93c4-25b899b67f96}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Core">
+      <UniqueIdentifier>{d2431a09-81ae-4498-9f36-2701f254a31b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="GameEngine.cpp">
-      <Filter>Core\Engine</Filter>
-    </ClCompile>
-    <ClCompile Include="AActor.cpp">
-      <Filter>Source Files\GObject\AActor</Filter>
-    </ClCompile>
-    <ClCompile Include="GameSession.cpp">
-      <Filter>Session</Filter>
-    </ClCompile>
-    <ClCompile Include="GameManager.cpp">
-      <Filter>Manager</Filter>
-    </ClCompile>
     <ClCompile Include="RPGGame.cpp">
       <Filter>Source Files\Main</Filter>
     </ClCompile>
-    <ClCompile Include="Character.cpp">
+    <ClCompile Include="Source\Core\Engine\GameEngine.cpp">
+      <Filter>Core\Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Console\Console.cpp">
+      <Filter>Core\Console</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Game\GameSession.cpp">
+      <Filter>Session</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Game\GameManager.cpp">
+      <Filter>Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\GameFramework\AActor\AActor.cpp">
+      <Filter>Source Files\GObject\AActor</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\BattleSequence.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Store.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Town.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Inventory.cpp">
+      <Filter>Source Files\GObject\AActor\Inventory</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Item.cpp">
+      <Filter>Source Files\GObject\AActor\Inventory</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Character.cpp">
       <Filter>Source Files\GObject\AActor\Characters</Filter>
     </ClCompile>
-    <ClCompile Include="Inventory.cpp">
-      <Filter>Source Files\GObject\AActor\Inventory</Filter>
-    </ClCompile>
-    <ClCompile Include="Item.cpp">
-      <Filter>Source Files\GObject\AActor\Inventory</Filter>
-    </ClCompile>
-    <ClCompile Include="BattleSequence.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Enemy.cpp">
+    <ClCompile Include="Game\Enemy.cpp">
       <Filter>Source Files\GObject\AActor\Characters\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="Skeleton.cpp">
+    <ClCompile Include="Game\Goblin.cpp">
       <Filter>Source Files\GObject\AActor\Characters\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="Goblin.cpp">
+    <ClCompile Include="Game\Kobald.cpp">
       <Filter>Source Files\GObject\AActor\Characters\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="Kobald.cpp">
+    <ClCompile Include="Game\Skeleton.cpp">
       <Filter>Source Files\GObject\AActor\Characters\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="Player.cpp">
+    <ClCompile Include="Game\Player.cpp">
       <Filter>Source Files\GObject\AActor\Characters\Player</Filter>
-    </ClCompile>
-    <ClCompile Include="Town.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Store.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Console.cpp">
-      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="GameEngine.h">
-      <Filter>Core\Engine</Filter>
-    </ClInclude>
-    <ClInclude Include="GameSession.h">
-      <Filter>Session</Filter>
-    </ClInclude>
-    <ClInclude Include="Dialogue.h">
-      <Filter>Misc\Dialogue</Filter>
-    </ClInclude>
-    <ClInclude Include="Input.h">
-      <Filter>Misc\Utilities</Filter>
-    </ClInclude>
-    <ClInclude Include="AActor.h">
-      <Filter>Header Files\GObject\AActor</Filter>
-    </ClInclude>
-    <ClInclude Include="UMath.h">
-      <Filter>Core\Engine\Engine Utils</Filter>
-    </ClInclude>
-    <ClInclude Include="Menus.h">
-      <Filter>Misc\UI</Filter>
-    </ClInclude>
-    <ClInclude Include="Screens.h">
-      <Filter>Misc\UI</Filter>
-    </ClInclude>
-    <ClInclude Include="GameManager.h">
-      <Filter>Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="CharacterTypes.h">
-      <Filter>Header Files\Structs</Filter>
-    </ClInclude>
-    <ClInclude Include="CharacterCreator.h">
-      <Filter>Misc\Utilities</Filter>
-    </ClInclude>
-    <ClInclude Include="Abilties.h">
-      <Filter>Header Files\Structs</Filter>
-    </ClInclude>
-    <ClInclude Include="SaveSystem.h">
-      <Filter>Misc\Utilities</Filter>
-    </ClInclude>
     <ClInclude Include="Character.h">
       <Filter>Header Files\GObject\AActor\Characters</Filter>
     </ClInclude>
@@ -187,9 +151,6 @@
     </ClInclude>
     <ClInclude Include="Item.h">
       <Filter>Header Files\GObject\AActor\Inventory</Filter>
-    </ClInclude>
-    <ClInclude Include="BattleSequence.h">
-      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Enemy.h">
       <Filter>Header Files\GObject\AActor\Characters\Enemy</Filter>
@@ -206,23 +167,62 @@
     <ClInclude Include="Kobald.h">
       <Filter>Header Files\GObject\AActor\Characters\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="Town.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="ItemFactory.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Store.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="CoreMinimal.h">
+    <ClInclude Include="Source\Core\Engine\GameEngine.h">
       <Filter>Core\Engine</Filter>
     </ClInclude>
-    <ClInclude Include="EColors.h">
+    <ClInclude Include="Source\Core\Core\CoreMinimal.h">
+      <Filter>Core\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Console\EColors.h">
       <Filter>Core\Console</Filter>
     </ClInclude>
-    <ClInclude Include="Console.h">
+    <ClInclude Include="Source\Core\Console\Console.h">
+      <Filter>Core\Console</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game\GameSession.h">
+      <Filter>Session</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game\GameManager.h">
+      <Filter>Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\GameFramework\AActor\AActor.h">
+      <Filter>Header Files\GObject\AActor</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Item.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Store.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Town.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Abilties.h">
+      <Filter>Header Files\Structs</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\CharacterTypes.h">
+      <Filter>Header Files\Structs</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\CharacterCreator.h">
+      <Filter>Misc\Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Input.h">
+      <Filter>Misc\Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\SaveSystem.h">
+      <Filter>Misc\Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Menus.h">
+      <Filter>Misc\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Screens.h">
+      <Filter>Misc\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Dialogue.h">
+      <Filter>Misc\Dialogue</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UMath.h">
+      <Filter>Core\Math</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
